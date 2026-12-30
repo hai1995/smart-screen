@@ -10,8 +10,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          charts: ['recharts'],
+          charts: ['echarts'],
           maps: ['leaflet', 'react-leaflet'],
+          twin: ['three'],
         },
       },
     },

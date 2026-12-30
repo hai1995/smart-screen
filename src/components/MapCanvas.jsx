@@ -49,7 +49,7 @@ export default function MapCanvas({ view, viewLabel }) {
   const zones = mapZones[view] ?? []
 
   return (
-    <div className="absolute inset-0">
+    <div className="scene-wrap map-scene">
       <MapContainer
         center={MAP_CENTER}
         zoom={MAP_DEFAULT_ZOOM}
@@ -57,7 +57,7 @@ export default function MapCanvas({ view, viewLabel }) {
         minZoom={11}
         maxZoom={18}
         scrollWheelZoom
-        className="h-full w-full"
+        className="leaflet-map"
       >
         <TileLayer
           url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
@@ -125,13 +125,15 @@ export default function MapCanvas({ view, viewLabel }) {
         <MapControls />
       </MapContainer>
 
-      <div className="pointer-events-none absolute left-1/2 top-[78px] z-[1050] hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/10 bg-[#071017]/75 px-4 py-1.5 text-[11px] text-slate-300 shadow-lg backdrop-blur-xl xl:flex">
-        <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-        <span className="font-medium tracking-[0.08em] text-slate-200">
-          XX · 园林绿化一张图
-        </span>
-        <span className="h-3 w-px bg-white/10" />
-        <span className="text-slate-400">{viewLabel}视角</span>
+      <div className="hud-frame map-hud-frame">
+        <span className="corner tl" />
+        <span className="corner tr" />
+        <span className="corner bl" />
+        <span className="corner br" />
+        <div className="hud-left">
+          <span className="pulse" /> 园林绿化一张图 · {viewLabel}视角
+        </div>
+        <div className="hud-right">LEAFLET · GIS</div>
       </div>
     </div>
   )
